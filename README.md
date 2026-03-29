@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# gh wrapped
 
-## Getting Started
+Your GitHub year, beautifully wrapped.
 
-First, run the development server:
+## What it is
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Enter any GitHub username and get a Spotify Wrapped-style breakdown of their year on GitHub — commits, top language, streak, stars, and more.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Why I built this
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+I wanted to build something people would actually share. Most portfolio projects sit in a repo and never get seen. This one gets posted on LinkedIn. It also let me practice: parallel API calls, client-side data processing, Framer Motion slide transitions, and html-to-image export.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Technical decisions
 
-## Learn More
+- All GitHub API calls go through a Next.js API route so the token stays server-side and never hits the browser.
+- Data processing is pure client-side JS — no database needed.
+- Used `html-to-image` with `pixelRatio: 3` for high-res PNG export.
+- `AnimatePresence` with `mode="wait"` for clean slide transitions.
+- Client-side data fetching with a custom hook `useGitHubData`.
+- Responsive design tailored for both mobile and desktop sharing.
 
-To learn more about Next.js, take a look at the following resources:
+## What I'd do differently
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Add a real contributions graph (GitHub's GraphQL API has this)
+- Cache results in Redis so the same username doesn't re-fetch
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Stack
 
-## Deploy on Vercel
+Next.js 15 · TypeScript · Framer Motion · html-to-image · GitHub REST API
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[Live Demo](https://gh-wrapped-seven.vercel.app) · [View Source](https://github.com/vivekjoshi873/gh-wrapped)
